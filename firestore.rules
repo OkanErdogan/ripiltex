@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Panelden silinemeyen varsayılan yöneticiler
+    function rootAdmins() {
+      return ['modakrep@gmail.com', 'opcodeyazilim@gmail.com'];
+    }
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && (request.auth.token.email.lower() in rootAdmins()
+            || exists(/databases/$(database)/documents/admins/$(request.auth.token.email.lower())));
+    }
+
+    match /references/{ref} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow write: if isAdmin();
+
+      match /images/{img} {
+        allow read: if get(/databases/$(database)/documents/references/$(ref)).data.published == true || isAdmin();
+        allow write: if isAdmin();
+      }
+    }
+    match /slides/{doc} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /settings/{doc} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /admins/{email} {
+      allow read, write: if isAdmin();
+    }
+  }
+}
