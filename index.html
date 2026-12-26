@@ -130,6 +130,7 @@ textarea{min-height:88px;resize:vertical}
 .hd nav a{position:relative;text-decoration:none;font-weight:600;padding:12px 0}
 .hd nav a::after{content:"";position:absolute;left:0;bottom:6px;height:3px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--eo)}
 .hd nav a:hover::after,.hd nav a:focus-visible::after{transform:scaleX(1)}
+.hd .tl,.hd .cta,.hd nav a{white-space:nowrap}
 .hd .tl{text-decoration:none;font-weight:700;font-variant-numeric:tabular-nums}.hd .tl:hover{color:var(--gold)}
 .hd .pr{position:absolute;left:0;bottom:-4px;height:4px;width:100%;background:var(--gold);transform:scaleX(var(--p,0));transform-origin:left}
 .brg{display:none;width:46px;height:46px;margin-left:auto;margin-right:-10px;background:none;border:0;cursor:pointer;position:relative}
@@ -288,6 +289,7 @@ textarea{min-height:88px;resize:vertical}
 .js .wp .cv{clip-path:polygon(-80px 0,-80px 0,0 50%,-80px 100%,-80px 100%);transition:clip-path 1.2s var(--ez)}
 .js .wp.in .cv{clip-path:polygon(-80px 0,100% 0,calc(100% + 80px) 50%,100% 100%,-80px 100%)}
 
+@media(max-width:1240px){.hd{gap:26px}.hd nav{gap:22px}.hd .tl{display:none}}
 @media(max-width:1000px){
  .site{--hh:66px}
  .brg{display:block}.hd .cta,.hd .tl{display:none}.hd .lg svg{height:31px}.hd .lg img{height:40px}
