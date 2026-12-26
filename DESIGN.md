@@ -1,84 +1,93 @@
 # DESIGN.md: Ripiltex
 
-> İyi dikilmiş bir iş ceketi gibi: sade, sağlam, ayrıntısı işçiliğinde.
+> İş kıyafetindeki reflektif bant gibi: sade bir zemin, uzaktan fark edilen tek bir işaret.
 
 [xiaopu-ai/web-design](https://github.com/xiaopu-ai/web-design) skilinin 9 bölümlük şablonuna göre hazırlandı.
 
 ## 1. Görsel tema
 
-**Stil:** Kurumsal, terzilik dilinde. **Anahtar kelimeler:** dimi dokusu, dikiş, klapa, reflektif bant, sakin.
-**Ton:** Ciddi ve yumuşak. Sert, parlak veya oyuncu DEĞİL.
-**Etkileşim seviyesi:** L2. **Bağımlılık:** yok.
+**Stil:** Endüstriyel, kurumsal. **Anahtar kelimeler:** reflektif, katlı bant, sağlam, net, yön.
+**Ton:** Güven veren ve doğrudan. Lüks veya süslü DEĞİL.
+**His:** Gece sahada bir farın yeleğe değdiği an.
+**Etkileşim seviyesi:** L2 (kaydırmaya bağlı iki sabit sahne içerir). **Bağımlılık:** yok, yalnızca CSS ve tarayıcı JS'i.
 
-**Logo:** R monogramı. Gövde dimi dokulu kumaş, kıvrım dikişli yaka, bacak klapa; reflektif bant ikisini aynı hizada keser. 40 pikselden küçük kullanımda ayrıntısız `ripiltex-ikon` kullanılır. Dosyalar `logo/` klasöründe.
+**Logo:** 22 birimlik bir bant 45° katlanarak R harfini oluşturur. R'nin karnı bir ok ucudur; sitedeki tüm kenar ve geçişler bu ok ucundan türer. Bant parçaları arasında 5 birim dikiş payı vardır. Dosyalar `logo/` klasöründedir.
 
 ## 2. Renkler
 
 ```css
 :root{
-  --ink:#2b4055; --ink-rgb:43,64,85;   /* arduvaz lacivert: metin, logo */
-  --deep:#22323f;                       /* gece sahnesi, alt bilgi */
-  --ink2:#52677a; --mut2:#8296a5; --mut:#cbd6de; --line:#dbe3e9;
-  --bg:#f3f5f6; --white:#fff;
-  --pow:#dbe5eb; --tw:#c6d5de;          /* sisli mavi zemin ve dimi çizgisi */
-  --hon:#d6b985; --honl:#f2ece1;        /* kum: dikiş, bant, vurgu */
-  --btn:#456a86; --btnh:#365770;        /* düğme ve hover */
-  --red:#a8443d;                        /* silme, hata */
+  --ink:#0f1b3d; --ink-rgb:15,27,61;      /* ana lacivert: metin, koyu bölümler */
+  --deep:#0a1230;                          /* gece sahnesi, alt bilgi */
+  --ink2:#4b556e;                          /* ikincil metin */
+  --mut:#a9b1c1; --line:#d3d8e0;           /* pasif öğe, çizgi */
+  --bg:#eef0f3; --white:#fff; --white-rgb:255,255,255;
+  --sil:#c9ced8;                           /* reflektif gümüş */
+  --gold:#ff5a1f; --goldh:#ff7a47;         /* ikaz turuncusu ve hover (ad eski sürümden) */
+  --gold2:#d9430c; --goldtx:#ab3205;       /* odak çizgisi, beyaz üstünde turuncu metin */
+  --red:#a3231b;                           /* silme, hata */
 }
 ```
 
-- Kum rengi yalnızca çizgi ve bant olarak kullanılır, metin rengi değildir.
-- Düğme metni beyazdır; kontrast en az 4,5:1.
+- Turuncu yalnızca işaret, yön ve eylem içindir. Tek tam turuncu bölüm iletişimdir.
+- Turuncu zemin üstünde metin laciverttir, beyaz değildir (kontrast).
+- Beyaz üstünde turuncu metin gerekiyorsa `--goldtx` kullanılır.
 
 ## 3. Tipografi
 
-**Onest** (değişken, `font/onest.css`), yedek `system-ui, sans-serif`.
+Yazı tipleri sayfaya gömülüdür, dış istek yoktur. Yedek: `'Arial Narrow'` / `system-ui`.
 
-| Rol | Boyut | Kalınlık | Satır | Harf arası |
+| Rol | Yazı tipi | Boyut | Kalınlık | Satır |
 |---|---|---|---|---|
-| Slayt başlığı | 2.5–5rem | 650 | 1.02 | -.03em |
-| Bölüm başlığı | 2.3–4.3rem | 650 | 1.06 | -.03em |
-| Kart başlığı | 1.4–1.85rem | 650 | 1.15 | -.03em |
-| Gövde | 17px | 400 | 1.6 | 0 |
+| Slayt başlığı | Sofia Sans Extra Condensed | 3.2–7.6rem, BÜYÜK | 850 | .88 |
+| Bölüm başlığı | Sofia Sans Extra Condensed | 2.9–6.4rem, BÜYÜK | 850 | .9 |
+| Kart başlığı | Sofia Sans Extra Condensed | 1.9–2.9rem | 850 | .95 |
+| Gövde | Sofia Sans | 17px | 400 | 1.55 |
+
+- `lang="tr"` zorunludur; aksi halde büyük harfte i → I olur.
+- Başlıklarda gradyan ve gölge yoktur.
 
 ## 4. Bileşenler
 
-- **Düğme:** 4px köşe. Normal `--btn`, hover `--btnh` ve 2px yukarı, odak 3px çerçeve, pasif %45 opaklık.
-- **Slider:** solda metin, sağda fotoğraf, arkada dimi dokulu panel. Kum rengi bant her slaytta yer değiştirir. 7 sn, durdurulabilir.
-- **Referans kartı:** 7/5 sütunlu ızgara, ince çerçeve, 4px köşe.
-- **Form alanı:** 1.5px çerçeve, 4px köşe.
+- **Düğme:** sağ kenarı ok ucu biçiminde kesik. Normal: turuncu zemin, lacivert metin. Hover: `--goldh`. Basılı: 1px aşağı. Odak: 3px `--gold2` çerçeve. Pasif: %45 opaklık. Fare ile hafif çekim.
+- **Slider:** solda metin, sağda ok uçlu görsel. Geçişte turuncu ve gümüş bant ekranı süpürür. 7 sn, durdurulabilir.
+- **Referans kartı:** 7/5 sütunlu eşit olmayan ızgara. Hover'da sol kenardan ok girer.
+- **Form alanı:** 2px lacivert çerçeve, köşesiz.
 
 ## 5. Yerleşim
 
-12 sütun. Yan boşluk `clamp(18px,4.6vw,76px)`. Bölüm dolgusu 80–150px.
+12 sütun. Yan boşluk `clamp(18px,5vw,76px)`. Bölüm dolgusu 72–150px. Slider ve sabit sahneler ekran yüksekliğindedir.
 
 ## 6. Derinlik
 
-Gölge yok. Derinlik kumaş dokusu ve zemin tonuyla kurulur.
+Gölge kullanılmaz. Derinlik; renk katmanı, ok uçlu kesim ve öne kayan bantla kurulur.
 
-## 7. Hareket ve performans
+## 7. Hareket
 
-Hareketlerde yalnızca `opacity` ve `transform` değişir.
+| An | Hareket |
+|---|---|
+| Açılış | Logo bandı katlanır, harfler dizilir, perde ok ucuyla açılır |
+| Slider | Çift bant süpürmesi, satır satır yükselen başlık |
+| Gece sahnesi | Kaydırma veya fare bir ışık taşır, reflektif bantlar parlar |
+| Ürünler | Sahne sabit kalır, beş grup kaydırdıkça değişir |
+| Süreç | Mezura açılır, adımlar sırayla belirir |
+| Alt bilgi | Dev yazıda ışık fareyi izler |
 
-- **Gece sahnesi:** ışık fareyi, telefonda kaydırmayı izler. Gece fotoğrafı sabittir; her karede yalnızca 260px'lik ışık dairesi çizilir, üç reflektif bant ışığa uzaklığına göre parlar. Işık durunca döngü de durur.
-- **Ürünler:** sahne sabit, beş grup kaydırdıkça değişir.
-- Kaydırırken yerleşim ölçülmez; ölçüler yalnızca boyut değişince alınır.
-- Görseller ayrı WebP dosyalarıdır, gerektikçe yüklenir; telefona `img/s/` sürümü gider.
-- Hedef: 4 kat yavaşlatılmış işlemcide kare başına 16,7 ms.
-- `prefers-reduced-motion` açıkken sahneler sabit ve okunur kalır.
+Kaydırma işleri tek `requestAnimationFrame` içinde toplanır. `prefers-reduced-motion` açıkken sahneler sabit ve okunur kalır.
 
 ## 8. Yapılacaklar ve yapılmayacaklar
 
-**Yap:** gerçek ürün fotoğrafı kullan; dokuyu küçük alanda ve soluk kullan; bölüm başına tek fikir ver; renkleri değişkenden al.
+**Yap:** ok ucunu hep sağa (telefonda aşağı) yönelt; gerçek ürün fotoğrafı kullan; bölüm başına tek fikir ver; metni kısa tut; tüm renkleri değişkenden al.
 
 **Yapma:**
-- ❌ Doygun, sert veya neon arayüz rengi
-- ❌ Çizgi film tarzı kıyafet çizimi, balon köşe, emoji
-- ❌ Büyük alanda `clip-path`, `mask` veya `filter` animasyonu
-- ❌ Sayfaya gömülü (base64) fotoğraf
+- ❌ Altın, metalik gradyan veya parlama efektli logo
+- ❌ Yuvarlak köşeli kart, gölge, cam efekti
+- ❌ Turuncu üstünde beyaz gövde metni
 - ❌ Doğrulanmamış sayı, sertifika veya müşteri yorumu
 - ❌ Ürün üzerine sonradan logo eklemek
 - ❌ Logoyu eğmek, parçalarını ayırmak, rengini değiştirmek
+- ❌ İki sabit sahneden fazlası
+- ❌ Emoji ikon
 
 ## 9. Uyarlanabilirlik
 
@@ -86,6 +95,6 @@ Hareketlerde yalnızca `opacity` ve `transform` değişir.
 |---|---|
 | > 1000px | Tam menü, 7/5 kart ızgarası |
 | 821–1000px | Tam ekran menü, tek sütun kart |
-| ≤ 820px | Görsel üstte metin altta, süreç dikey |
+| ≤ 820px | Ok uçları aşağı döner, görsel üstte metin altta, mezura dikey |
 
 Dokunma hedefi en az 44×44px. Yatay taşma yoktur.
